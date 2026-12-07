@@ -229,9 +229,15 @@ main h3,
 }
 
 .sky__sun {
+  position: relative;
   width: 9rem;
-  height: auto;
   filter: drop-shadow(0 6px 10px rgba(0, 60, 100, 0.25));
+}
+
+.sky__sun img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* Cloud-shaped card for title and subtitle */
@@ -568,3 +574,59 @@ main .sb-box__title {
     align-items: flex-start;
   }
 }
+
+/* Christmas look, switched on by date via [params.christmas] in config.toml
+   (layouts/_partials/is-christmas.html) */
+
+.sky--christmas {
+  --sb-hill-back: #d6e7f2;
+  --sb-hill-front: #eef5fa;
+  background: linear-gradient(180deg, #3f8fc4 0%, #8ccaeb 100%);
+}
+
+.site-footer--christmas {
+  --sb-hill-back: #d6e7f2;
+}
+
+.sky__snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Two layers of flakes in different sizes; the tile sizes do not divide
+     each other, so the pattern does not look like a grid */
+  background-image:
+    radial-gradient(circle at 20% 30%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 60%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 45% 85%, rgba(255, 255, 255, 0.8) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 10% 50%, rgba(255, 255, 255, 0.9) 0 3px, transparent 4px),
+    radial-gradient(circle at 60% 20%, rgba(255, 255, 255, 0.7) 0 1.5px, transparent 2.5px);
+  background-size: 180px 180px, 240px 240px, 130px 130px, 310px 310px, 150px 150px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky__snow {
+    animation: sky-snow 30s linear infinite;
+  }
+}
+
+@keyframes sky-snow {
+  /* Each layer moves by a whole multiple of its tile height: seamless loop */
+  from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to { background-position: 60px 1260px, -40px 1680px, 30px 1300px, -60px 1240px, 20px 1350px; }
+}
+
+/* Brim centred on the round face of the logo (centre at 50.4 %, 46 % wide),
+   slightly wider than the face so it covers it on both sides */
+.sky__hat {
+  position: absolute;
+  left: 21.6%;
+  top: -6%;
+  width: 57.5%;
+  height: auto;
+  rotate: -4deg;
+  transform-origin: 50% 83%;
+  overflow: visible;
+}
+
+.sky__hat-cap { fill: #d62f3a; }
+.sky__hat-trim { fill: #fff; }

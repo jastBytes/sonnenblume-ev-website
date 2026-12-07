@@ -1,6 +1,6 @@
 # Anleitung: Website-Inhalte bearbeiten
 
-Für den Vorstand des Fördervereins Sonnenblume e.V. · Stand: November 2026
+Für den Vorstand des Fördervereins Sonnenblume e.V. · Stand: Dezember 2026
 
 ## So funktioniert die Website
 
@@ -159,7 +159,24 @@ iban = "DE24 5019 0000 6000 5794 57"
 
 Die E-Mail-Adresse steht zusätzlich direkt im Text von `impressum.md` und `datenschutz.md`. Ändern Sie sie dort ebenfalls.
 
-### Ein PDF austauschen
+### Weihnachtliches Aussehen
+
+Vom **1. Dezember bis zum 6. Januar** sieht die Website automatisch weihnachtlich aus: Es schneit im Kopfbereich, die Hügel sind verschneit und die Sonnenblume auf der Startseite trägt eine Weihnachtsmütze. Danach kehrt das normale Aussehen von selbst zurück. Sie müssen dafür nichts tun.
+
+Den Zeitraum stellen Sie in der Datei `config.toml` im Abschnitt `[params.christmas]` ein:
+
+```
+enabled = true
+start = "01.12."
+end = "06.01."
+```
+
+- `start` und `end` sind Tag und Monat, jeweils mit Punkt, z. B. `"24.12."`. Sie gelten jedes Jahr.
+- Mit `enabled = false` (ohne Anführungszeichen) schalten Sie das weihnachtliche Aussehen ganz ab, mit `enabled = true` wieder an.
+
+Die Umstellung passiert beim täglichen Neubau der Website in der Nacht, also spätestens am Morgen des ersten Tages.
+
+
 
 Die Formulare liegen im Ordner `static/docs`. So ersetzen Sie eines:
 
@@ -178,7 +195,7 @@ Solange Sie nur Text in den Dateien aus der Tabelle oben ändern, kann wenig sch
 
 - **Der Kopfbereich jeder Datei** zwischen den beiden Linien aus drei Bindestrichen `---` ganz oben. Er legt z. B. fest, wo die Seite im Menü steht. Nur `title:` (Seitentitel) und `description:` (Untertitel) dürfen Sie anpassen.
 - **Platzhalter in doppelten geschweiften Klammern** wie `{{< club "iban" >}}`. An dieser Stelle setzt die Website automatisch den Wert aus `config.toml` ein, hier die IBAN. Um die IBAN zu ändern, ändern Sie sie in `config.toml`, nicht den Platzhalter. Genauso stehen `{{< events >}}`, `{{< upcoming-events >}}` und `{{< donation-qr >}}` für die Terminliste, den Termin-Kasten und den Spenden-QR-Code.
-- **Alle anderen Dateien und Ordner** außer `content`, `static/docs`, `data/events.yaml` und dem Abschnitt `[params.club]` in `config.toml`. Ordner wie `layouts`, `themes` oder `.github` gehören zur Technik.
+- **Alle anderen Dateien und Ordner** außer `content`, `static/docs`, `data/events.yaml` und den Abschnitten `[params.club]` und `[params.christmas]` in `config.toml`. Ordner wie `layouts`, `themes` oder `.github` gehören zur Technik.
 
 ### Wenn etwas schiefgeht
 

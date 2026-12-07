@@ -52,5 +52,12 @@ bank = "Frankfurter Volksbank"
 remittance_info = "Spende Förderverein Sonnenblume"
 register = "Amtsgericht Königstein VR 1070"
 
+# Christmas look (snow, snowy hills, Santa hat on the sunflower).
+# Active every year from start to end (day.month.); enabled = false switches it off.
+[params.christmas]
+enabled = true
+start = "01.12."
+end = "06.01."
+
 [ananke]
 show_recent_posts = false # show recent posts on the homepage

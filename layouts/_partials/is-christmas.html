@@ -1,0 +1,30 @@
+{{- /* Returns true if the build date lies in the Christmas season from
+       [params.christmas] in config.toml (start and end as "DD.MM.", every year).
+       The site is rebuilt daily (.github/workflows/gh-pages.yml), so the look
+       switches on and off by itself. */ -}}
+{{- $active := false -}}
+{{- with site.Params.christmas -}}
+  {{- if ne .enabled false -}}
+    {{- $bounds := slice -}}
+    {{- range slice "start" "end" -}}
+      {{- $raw := index site.Params.christmas . | default "" | printf "%v" -}}
+      {{- if not (findRE `^\d{1,2}\.\d{1,2}\.?$` $raw) -}}
+        {{- errorf "config.toml: [params.christmas] %s must look like \"01.12.\", got %q" . $raw -}}
+      {{- end -}}
+      {{- $parts := split (strings.TrimSuffix "." $raw) "." -}}
+      {{- $day := index $parts 0 | strings.TrimLeft "0" | int -}}
+      {{- $month := index $parts 1 | strings.TrimLeft "0" | int -}}
+      {{- $bounds = $bounds | append (add (mul $month 100) $day) -}}
+    {{- end -}}
+    {{- $start := index $bounds 0 -}}
+    {{- $end := index $bounds 1 -}}
+    {{- $today := now.Format "0102" | strings.TrimLeft "0" | int -}}
+    {{- if le $start $end -}}
+      {{- $active = and (ge $today $start) (le $today $end) -}}
+    {{- else -}}
+      {{- /* Season spans the turn of the year, e.g. 01.12. to 06.01. */ -}}
+      {{- $active = or (ge $today $start) (le $today $end) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $active -}}
