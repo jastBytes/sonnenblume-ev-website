@@ -615,13 +615,16 @@ main .sb-box__title {
   to { background-position: 60px 1260px, -40px 1680px, 30px 1300px, -60px 1240px, 20px 1350px; }
 }
 
+/* Brim centred on the round face of the logo (centre at 50.4 %, 46 % wide),
+   slightly wider than the face so it covers it on both sides */
 .sky__hat {
   position: absolute;
-  left: 22%;
-  top: -10%;
-  width: 60%;
+  left: 21.6%;
+  top: -6%;
+  width: 57.5%;
   height: auto;
-  rotate: -14deg;
+  rotate: -4deg;
+  transform-origin: 50% 83%;
   overflow: visible;
 }
 
