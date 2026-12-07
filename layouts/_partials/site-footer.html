@@ -1,4 +1,4 @@
-<footer class="site-footer w-100 pa3" role="contentinfo">
+<footer class="site-footer{{ if partials.Include "is-christmas.html" . }} site-footer--christmas{{ end }} w-100 pa3" role="contentinfo">
   <div class="site-footer__inner flex flex-wrap justify-between items-center">
     <a class="site-footer__home f5 pv2 ph3 no-underline" href="{{ .Site.Home.RelPermalink }}">
       &copy; {{ now.Format "2006" }} {{ site.Params.club.legal_name | default .Site.Title }}
