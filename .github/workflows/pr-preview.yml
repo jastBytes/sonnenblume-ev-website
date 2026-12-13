@@ -19,7 +19,7 @@ jobs:
       PREVIEW_URL: https://sonnenblume-oberems.de/pr-preview/pr-${{ github.event.pull_request.number }}/
     steps:
       - name: Comment preview is being built
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: pr-preview
           message: |
@@ -68,7 +68,7 @@ jobs:
 
       - name: Comment preview is ready
         if: steps.wait.outputs.ready == 'true'
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: pr-preview
           message: |
@@ -76,7 +76,7 @@ jobs:
 
       - name: Comment preview is delayed
         if: steps.wait.outputs.ready != 'true'
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: pr-preview
           message: |
