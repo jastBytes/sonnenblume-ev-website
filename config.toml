@@ -59,7 +59,7 @@ enabled = true
 start = "01.12."
 end = "06.01."
 
-# Easter look (bunny ears on the sunflower, painted eggs on the hills).
+# Easter look (bunny ears on the sunflower, painted eggs and an Easter bunny on the hills).
 # Easter Sunday is computed for each year; the look is active from days_before
 # days before it to days_after days after it. enabled = false switches it off.
 [params.easter]

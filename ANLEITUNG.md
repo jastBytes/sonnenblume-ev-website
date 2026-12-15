@@ -178,7 +178,7 @@ Die Umstellung passiert beim täglichen Neubau der Website in der Nacht, also sp
 
 ### Österliches Aussehen
 
-Rund um Ostern sieht die Website automatisch österlich aus: Die Sonnenblume auf der Startseite trägt Hasenohren und auf den Hügeln im Kopfbereich liegen bunte Ostereier. Das Osterdatum berechnet die Website jedes Jahr selbst. Sie müssen dafür nichts tun.
+Rund um Ostern sieht die Website automatisch österlich aus: Die Sonnenblume auf der Startseite trägt Hasenohren und auf den Hügeln im Kopfbereich liegen bunte Ostereier. Dazwischen sitzt ein Osterhase mit einem Ei und hüpft ab und zu. Das Osterdatum berechnet die Website jedes Jahr selbst. Sie müssen dafür nichts tun.
 
 Den Zeitraum stellen Sie in der Datei `config.toml` im Abschnitt `[params.easter]` ein:
 
