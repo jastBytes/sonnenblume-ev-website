@@ -176,6 +176,24 @@ end = "06.01."
 
 Die Umstellung passiert beim täglichen Neubau der Website in der Nacht, also spätestens am Morgen des ersten Tages.
 
+### Österliches Aussehen
+
+Rund um Ostern sieht die Website automatisch österlich aus: Die Sonnenblume auf der Startseite trägt Hasenohren und auf den Hügeln im Kopfbereich liegen bunte Ostereier. Dazwischen sitzt ein Osterhase mit einem Ei und hüpft ab und zu. Das Osterdatum berechnet die Website jedes Jahr selbst. Sie müssen dafür nichts tun.
+
+Den Zeitraum stellen Sie in der Datei `config.toml` im Abschnitt `[params.easter]` ein:
+
+```
+enabled = true
+days_before = 14
+days_after = 7
+```
+
+- `days_before` ist die Zahl der Tage **vor** dem Ostersonntag, ab der das österliche Aussehen beginnt, `days_after` die Zahl der Tage **danach**, bis zu der es bleibt. Mit den Werten oben also von zwei Wochen vor Ostern bis zum Sonntag nach Ostern. Die Zahlen stehen ohne Anführungszeichen.
+- Mit `enabled = false` schalten Sie das österliche Aussehen ganz ab, mit `enabled = true` wieder an.
+- Falls sich die Zeiträume für Weihnachten und Ostern einmal überschneiden, gilt das weihnachtliche Aussehen.
+
+Auch hier passiert die Umstellung beim täglichen Neubau in der Nacht.
+
 
 
 Die Formulare liegen im Ordner `static/docs`. So ersetzen Sie eines:
@@ -195,7 +213,7 @@ Solange Sie nur Text in den Dateien aus der Tabelle oben ändern, kann wenig sch
 
 - **Der Kopfbereich jeder Datei** zwischen den beiden Linien aus drei Bindestrichen `---` ganz oben. Er legt z. B. fest, wo die Seite im Menü steht. Nur `title:` (Seitentitel) und `description:` (Untertitel) dürfen Sie anpassen.
 - **Platzhalter in doppelten geschweiften Klammern** wie `{{< club "iban" >}}`. An dieser Stelle setzt die Website automatisch den Wert aus `config.toml` ein, hier die IBAN. Um die IBAN zu ändern, ändern Sie sie in `config.toml`, nicht den Platzhalter. Genauso stehen `{{< events >}}`, `{{< upcoming-events >}}` und `{{< donation-qr >}}` für die Terminliste, den Termin-Kasten und den Spenden-QR-Code.
-- **Alle anderen Dateien und Ordner** außer `content`, `static/docs`, `data/events.yaml` und den Abschnitten `[params.club]` und `[params.christmas]` in `config.toml`. Ordner wie `layouts`, `themes` oder `.github` gehören zur Technik.
+- **Alle anderen Dateien und Ordner** außer `content`, `static/docs`, `data/events.yaml` und den Abschnitten `[params.club]`, `[params.christmas]` und `[params.easter]` in `config.toml`. Ordner wie `layouts`, `themes` oder `.github` gehören zur Technik.
 
 ### Wenn etwas schiefgeht
 

@@ -235,6 +235,7 @@ main h3,
 }
 
 .sky__sun img {
+  position: relative; /* above the Easter bunny ears */
   display: block;
   width: 100%;
   height: auto;
@@ -630,3 +631,94 @@ main .sb-box__title {
 
 .sky__hat-cap { fill: #d62f3a; }
 .sky__hat-trim { fill: #fff; }
+
+/* Easter look, switched on by date via [params.easter] in config.toml
+   (layouts/_partials/is-easter.html) */
+
+.sky--easter {
+  --sb-hill-back: #b5e08f;
+  --sb-hill-front: #86c95f;
+}
+
+/* Bunny ears behind the sunflower; only their tips show above the petals */
+.sky__ears {
+  position: absolute;
+  left: 25%;
+  top: -42%;
+  width: 50%;
+  height: auto;
+  z-index: -1;
+}
+
+.sky__ear { fill: #fff; stroke: #e7dde4; stroke-width: 3; }
+.sky__ear-inner { fill: #f6b7cf; }
+
+/* Painted eggs lying on the hills, positioned in the same box as .sky__hills */
+.sky__eggs {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 70px;
+  pointer-events: none;
+}
+
+.sky--home .sky__eggs {
+  height: 110px;
+}
+
+.sky__egg {
+  position: absolute;
+  width: 18px;
+  height: auto;
+  filter: drop-shadow(0 2px 2px rgba(30, 70, 20, 0.3));
+}
+
+.sky--home .sky__egg {
+  width: 24px;
+}
+
+.sky__egg--1 .sky__egg-shell { fill: var(--sb-pink); }
+.sky__egg--1 .sky__egg-band { fill: var(--sb-sun); }
+.sky__egg--2 .sky__egg-shell { fill: var(--sb-sun); }
+.sky__egg--2 .sky__egg-band { fill: #5aa9dc; }
+.sky__egg--3 .sky__egg-shell { fill: #9b7fd1; }
+.sky__egg--3 .sky__egg-band { fill: #fff; }
+.sky__egg-dot { fill: #fff; opacity: 0.85; }
+
+/* Easter bunny holding an egg, sitting on the hills */
+.sky__bunny {
+  position: absolute;
+  left: 46%;
+  bottom: 22%;
+  width: 40px;
+  height: auto;
+  filter: drop-shadow(0 3px 3px rgba(30, 70, 20, 0.3));
+  transform-origin: 50% 100%;
+}
+
+.sky--home .sky__bunny {
+  width: 64px;
+}
+
+.sky__bunny-fur { fill: #fff; stroke: #d9d2d8; stroke-width: 1.5; }
+.sky__bunny-pink { fill: #f6b7cf; }
+.sky__bunny-cheek { fill: #f6b7cf; opacity: 0.6; }
+.sky__bunny-eye { fill: var(--sb-ink); }
+.sky__bunny-mouth { fill: none; stroke: var(--sb-ink); stroke-width: 1.4; stroke-linecap: round; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky__bunny {
+    animation: sky-hop 6s ease-in-out infinite;
+  }
+}
+
+/* A short double hop, then a rest */
+@keyframes sky-hop {
+  0%, 70%, 100% { translate: 0 0; scale: 1 1; }
+  74% { translate: 0 0; scale: 1.06 0.92; }
+  79% { translate: 0 -14px; scale: 0.96 1.05; }
+  84% { translate: 0 0; scale: 1.06 0.92; }
+  88% { translate: 0 -10px; scale: 0.97 1.04; }
+  93% { translate: 0 0; scale: 1 1; }
+}

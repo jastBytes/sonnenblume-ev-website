@@ -59,5 +59,13 @@ enabled = true
 start = "01.12."
 end = "06.01."
 
+# Easter look (bunny ears on the sunflower, painted eggs and an Easter bunny on the hills).
+# Easter Sunday is computed for each year; the look is active from days_before
+# days before it to days_after days after it. enabled = false switches it off.
+[params.easter]
+enabled = true
+days_before = 14
+days_after = 7
+
 [ananke]
 show_recent_posts = false # show recent posts on the homepage

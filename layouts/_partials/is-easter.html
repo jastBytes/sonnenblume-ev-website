@@ -1,0 +1,40 @@
+{{- /* Returns true if the build date lies in the Easter season from
+       [params.easter] in config.toml: from days_before days before Easter Sunday
+       to days_after days after it. Easter Sunday is computed for the current year
+       (anonymous Gregorian algorithm), so the season moves along by itself.
+       The site is rebuilt daily (.github/workflows/gh-pages.yml). */ -}}
+{{- $active := false -}}
+{{- with site.Params.easter -}}
+  {{- if ne .enabled false -}}
+    {{- $offsets := dict -}}
+    {{- range slice "days_before" "days_after" -}}
+      {{- $raw := index site.Params.easter . | default 0 | printf "%v" -}}
+      {{- if not (findRE `^\d{1,3}$` $raw) -}}
+        {{- errorf "config.toml: [params.easter] %s must be a whole number of days like 14, got %q" . $raw -}}
+      {{- end -}}
+      {{- $offsets = merge $offsets (dict . (int $raw)) -}}
+    {{- end -}}
+
+    {{- $y := now.Year -}}
+    {{- $a := mod $y 19 -}}
+    {{- $b := div $y 100 -}}
+    {{- $c := mod $y 100 -}}
+    {{- $d := div $b 4 -}}
+    {{- $e := mod $b 4 -}}
+    {{- $f := div (add $b 8) 25 -}}
+    {{- $g := div (add (sub $b $f) 1) 3 -}}
+    {{- $h := mod (add (mul 19 $a) $b (sub 15 $d $g)) 30 -}}
+    {{- $i := div $c 4 -}}
+    {{- $k := mod $c 4 -}}
+    {{- $l := mod (sub (add 32 (mul 2 $e) (mul 2 $i)) $h $k) 7 -}}
+    {{- $m := div (add $a (mul 11 $h) (mul 22 $l)) 451 -}}
+    {{- $n := add (sub (add $h $l) (mul 7 $m)) 114 -}}
+    {{- $easter := time.AsTime (printf "%04d-%02d-%02d" $y (div $n 31) (add (mod $n 31) 1)) -}}
+
+    {{- $start := $easter.AddDate 0 0 (sub 0 $offsets.days_before) | time.Format "20060102" | int -}}
+    {{- $end := $easter.AddDate 0 0 $offsets.days_after | time.Format "20060102" | int -}}
+    {{- $today := now.Format "20060102" | int -}}
+    {{- $active = and (ge $today $start) (le $today $end) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $active -}}
